@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Настя, прости меня 🌸</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#ffe9f0,#fff7e6,#e8f7ff);font-family:'Segoe UI',Arial,sans-serif;overflow:hidden;text-align:center}
+.card{padding:40px 30px;max-width:600px}
+h1{font-size:clamp(30px,7vw,56px);color:#d94f7e;margin:0 0 10px;animation:pop 1s ease}
+p{font-size:clamp(16px,3vw,22px);color:#7a5560;margin:6px 0}
+.flowers{font-size:clamp(28px,6vw,44px);letter-spacing:8px;margin:18px 0;animation:sway 3s ease-in-out infinite alternate}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.btn{display:inline-block;margin-top:18px;padding:13px 30px;border:0;border-radius:30px;cursor:pointer;
+  background:#d94f7e;color:#fff;font-size:17px;font-weight:700;box-shadow:0 6px 16px #d94f7e55;transition:.2s}
+.btn:hover{transform:translateY(-3px)}
+.heart{position:fixed;pointer-events:none;font-size:26px;animation:fly 1.4s ease forwards;z-index:9}
+@keyframes fly{to{transform:translateY(-120px) scale(1.6);opacity:0}}
+/* КОТИК */
+#cat{position:fixed;bottom:-160px;left:50%;transform:translateX(-50%);cursor:pointer;
+  font-size:70px;transition:bottom .6s cubic-bezier(.68,-.55,.27,1.55);z-index:10;user-select:none}
+#cat.show{bottom:20px}
+#cat .bubble{position:absolute;top:-58px;left:50%;transform:translateX(-50%);background:#fff;border:2px solid #d94f7e;
+  border-radius:16px;padding:7px 14px;font-size:16px;font-weight:700;color:#d94f7e;white-space:nowrap;
+  opacity:0;transition:opacity .3s;box-shadow:0 4px 10px #00000018}
+#cat.show .bubble{opacity:1}
+.hint{position:fixed;bottom:14px;width:100%;text-align:center;color:#b58a97;font-size:14px}
+</style>
+</head>
+<body onclick="hearts(event)">
+<div class="card">
+  <h1>Настя, прости меня 🌷</h1>
+  <p>Ты очень важна, и я очень хочу всё исправить.</p>
+  <p>Ты — самое тёплое, что есть в моей жизни. 💛</p>
+  <div class="flowers">🌸 🌼 🌹 🌷 🌻 🌸</div>
+  <button class="btn" onclick="catPop(event)">Нажми меня</button>
+</div>
+<div id="cat" onclick="catPop(event)">
+  <div class="bubble">Мяу! И котик просит прощения 🐾</div>
+  <span>🐱❤️</span>
+</div>
+<div class="hint">Кликни anywhere — полетят сердечки</div>
+<script>
+const PHRASES=['Прости меня, Настя 🙏','Ты лучшая! 💐','Я скучаю 🥺','Мяу-мяу, мир? 🐾','Люблю тебя ❤️'];
+function hearts(e){
+  for(let i=0;i<4;i++){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.textContent=['❤️','💖','🌸','💛'][Math.floor(Math.random()*4)];
+    h.style.left=(e.clientX+(Math.random()*60-30))+'px';
+    h.style.top=(e.clientY+(Math.random()*40-20))+'px';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1400);
+  }
+}
+let catTimer;
+function catPop(e){
+  if(e)e.stopPropagation();
+  const c=document.getElementById('cat');
+  c.classList.add('show');
+  c.querySelector('.bubble').textContent=PHRASES[Math.floor(Math.random()*PHRASES.length)];
+  clearTimeout(catTimer);
+  catTimer=setTimeout(()=>c.classList.remove('show'),4000);
+}
+setInterval(()=>{if(!document.getElementById('cat').classList.contains('show'))catPop()},9000);
+catPop();
+</script>
+</body>
+</html>
